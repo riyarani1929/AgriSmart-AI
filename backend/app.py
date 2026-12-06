@@ -1,5 +1,5 @@
 """Main Flask application factory and entry point for AgriSmart AI."""
-import site
+import os
 import socket
 import sys
 from pathlib import Path
@@ -8,12 +8,14 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-_venv_site = ROOT_DIR / "venv" / "Lib" / "site-packages"
-if _venv_site.exists():
-    site.addsitedir(str(_venv_site))
+# Only load local venv site-packages when running locally outside serverless/containers
+if not os.environ.get("VERCEL"):
+    _venv_site = ROOT_DIR / "venv" / "Lib" / "site-packages"
+    if _venv_site.exists():
+        site.addsitedir(str(_venv_site))
 
 if sys.stdout is None or sys.stderr is None:
-    _log_dir = ROOT_DIR / "backend" / "data"
+    _log_dir = Path("/tmp") / "agrismart_logs" if os.environ.get("VERCEL") else (ROOT_DIR / "backend" / "data")
     _log_dir.mkdir(parents=True, exist_ok=True)
     _log_file = open(_log_dir / "server.log", "a", encoding="utf-8", buffering=1)
     if sys.stdout is None:
@@ -78,6 +80,7 @@ def create_app() -> Flask:
 
 app = create_app()
 
+
 def _is_port_in_use(host: str, port: int) -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.settimeout(0.5)
@@ -85,7 +88,9 @@ def _is_port_in_use(host: str, port: int) -> bool:
 
 
 if __name__ == "__main__":
-    if _is_port_in_use("127.0.0.1", Config.PORT):
-        print(f"AgriSmart AI is already running on http://127.0.0.1:{Config.PORT}")
+    host = os.environ.get("HOST", "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
+    port = int(os.environ.get("PORT", Config.PORT))
+    if _is_port_in_use(host, port):
+        print(f"AgriSmart AI is already running on http://{host}:{port}")
     else:
-        app.run(host="127.0.0.1", port=Config.PORT, debug=False, threaded=True)
+        app.run(host=host, port=port, debug=False, threaded=True)
