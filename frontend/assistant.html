@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Farming Assistant — AgriSmart AI</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="sidebar-overlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <a href="/index.html" class="brand"><img src="/assets/logo.svg" alt="AgriSmart AI" /><span>AgriSmart AI</span></a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="sidebar-link" data-page="dashboard"><span>📊</span><span data-i18n="nav_dashboard">Dashboard</span></a>
+        <a href="/crop-detection.html" class="sidebar-link" data-page="disease"><span>🌿</span><span data-i18n="nav_disease">Crop Disease AI</span></a>
+        <a href="/irrigation.html" class="sidebar-link" data-page="irrigation"><span>💧</span><span data-i18n="nav_irrigation">Smart Irrigation</span></a>
+        <a href="/weather.html" class="sidebar-link" data-page="weather"><span>🌦️</span><span data-i18n="nav_weather">Weather & Alerts</span></a>
+        <a href="/market.html" class="sidebar-link" data-page="market"><span>📈</span><span data-i18n="nav_market">Market & Buyers</span></a>
+        <a href="/assistant.html" class="sidebar-link" data-page="assistant"><span>🗣️</span><span data-i18n="nav_assistant">AI Assistant</span></a>
+        <a href="/profile.html" class="sidebar-link" data-page="profile"><span>👨‍🌾</span><span data-i18n="nav_profile">Farmer Profile</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="/index.html" class="btn btn-ghost btn-sm" data-i18n="nav_home">Home Page</a>
+        <button id="logoutBtn" class="btn btn-outline btn-sm" data-i18n="btn_logout">Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+          <strong data-i18n="assistant_title">AI Farming Assistant</strong>
+        </div>
+        <div class="topbar-right">
+          <select class="lang-select" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 data-i18n="assistant_title">AI Farming Assistant</h1>
+            <p data-i18n="assistant_sub">Ask questions about crops, soil, water, and sustainability in English, Hindi, or any Indian language.</p>
+          </div>
+          <span id="assistantModeBadge" class="badge badge-live">AgriSmart AI Active</span>
+        </div>
+
+        <div class="alert-box alert-warning" style="margin-bottom:14px;">
+          <span>🛡️</span>
+          <div style="font-size:0.88rem;">
+            <strong>Safety & Soil-Test Guidance:</strong> AgriSmart AI will never invent pesticide dosages or chemical fertilizer quantities. Always verify local treatments with your Krishi Vigyan Kendra (KVK) or soil test report.
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div id="suggestedChips" class="chip-row" style="margin:0;"></div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="chatLangSelect" style="font-size:0.86rem;font-weight:700;">Reply Language:</label>
+            <select id="chatLangSelect" class="chat-lang-select" aria-label="Reply Language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="as">অসমীয়া (Assamese)</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="brx">बड़ो (Bodo)</option>
+              <option value="doi">डोगरी (Dogri)</option>
+              <option value="gu">ગુજરાતી (Gujarati)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+              <option value="ks">कॉशुर / کشمیری (Kashmiri)</option>
+              <option value="kok">कोंकणी (Konkani)</option>
+              <option value="mai">मैथिली (Maithili)</option>
+              <option value="ml">മലയാളം (Malayalam)</option>
+              <option value="mni">মৈতৈলোন্ (Manipuri)</option>
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="ne">नेपाली (Nepali)</option>
+              <option value="or">ଓଡ଼ିଆ (Odia)</option>
+              <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+              <option value="sa">संस्कृतम् (Sanskrit)</option>
+              <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+              <option value="sd">سنڌي / सिन्धी (Sindhi)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="ur">اردو (Urdu)</option>
+            </select>
+            <button id="clearChatHistoryBtn" type="button" class="btn btn-danger-outline btn-sm">🗑️ Clear Chat History</button>
+          </div>
+        </div>
+
+        <div class="chat-shell">
+          <div id="chatMessages" class="chat-messages"></div>
+          <form id="chatForm" class="chat-input-bar">
+            <button type="button" id="voiceInputBtn" class="btn btn-outline btn-sm" title="Speak your question">🎙️ Speak</button>
+            <input id="chatInput" type="text" class="form-control" placeholder="Ask about soil preparation, irrigation, crop diseases, or harvesting..." required />
+            <button type="submit" id="chatSendBtn" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/firebase.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/assistant.js"></script>
+</body>
+</html>

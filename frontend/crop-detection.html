@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Crop Disease Detection — AgriSmart AI</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="sidebar-overlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <a href="/index.html" class="brand"><img src="/assets/logo.svg" alt="AgriSmart AI" /><span>AgriSmart AI</span></a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="sidebar-link" data-page="dashboard"><span>📊</span><span data-i18n="nav_dashboard">Dashboard</span></a>
+        <a href="/crop-detection.html" class="sidebar-link" data-page="disease"><span>🌿</span><span data-i18n="nav_disease">Crop Disease AI</span></a>
+        <a href="/irrigation.html" class="sidebar-link" data-page="irrigation"><span>💧</span><span data-i18n="nav_irrigation">Smart Irrigation</span></a>
+        <a href="/weather.html" class="sidebar-link" data-page="weather"><span>🌦️</span><span data-i18n="nav_weather">Weather & Alerts</span></a>
+        <a href="/market.html" class="sidebar-link" data-page="market"><span>📈</span><span data-i18n="nav_market">Market & Buyers</span></a>
+        <a href="/assistant.html" class="sidebar-link" data-page="assistant"><span>🗣️</span><span data-i18n="nav_assistant">AI Assistant</span></a>
+        <a href="/profile.html" class="sidebar-link" data-page="profile"><span>👨‍🌾</span><span data-i18n="nav_profile">Farmer Profile</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="/index.html" class="btn btn-ghost btn-sm" data-i18n="nav_home">Home Page</a>
+        <button id="logoutBtn" class="btn btn-outline btn-sm" data-i18n="btn_logout">Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+          <strong data-i18n="disease_title">AI Crop Disease Detection</strong>
+        </div>
+        <div class="topbar-right">
+          <select class="lang-select" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 data-i18n="disease_title">AI Crop Disease Detection</h1>
+            <p data-i18n="disease_sub">Upload a crop leaf photograph or select a reference leaf image for instant screening.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:22px;">
+          <!-- Upload Panel -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">1. Upload Any Vegetable Leaf Image</h2>
+              <span class="badge badge-live">Supports All Vegetables</span>
+            </div>
+
+            <div class="form-group">
+              <label for="cropTypeInput">Vegetable / Crop Name</label>
+              <input
+                id="cropTypeInput"
+                type="text"
+                class="form-control"
+                list="vegetableSuggestions"
+                value=""
+                placeholder="Enter any vegetable (e.g., Tomato, Brinjal, Okra, Spinach, Cabbage, Chilli)..."
+                required
+              />
+              <datalist id="vegetableSuggestions">
+                <option value="Tomato"></option>
+                <option value="Potato"></option>
+                <option value="Brinjal (Eggplant)"></option>
+                <option value="Okra (Bhindi)"></option>
+                <option value="Chilli"></option>
+                <option value="Capsicum"></option>
+                <option value="Spinach (Palak)"></option>
+                <option value="Cabbage"></option>
+                <option value="Cauliflower"></option>
+                <option value="Onion"></option>
+                <option value="Cucumber"></option>
+                <option value="Bitter Gourd"></option>
+                <option value="Bottle Gourd"></option>
+                <option value="Peas"></option>
+                <option value="French Beans"></option>
+                <option value="Maize"></option>
+              </datalist>
+            </div>
+
+            <div id="dropzone" class="dropzone">
+              <input id="leafFileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              <div style="font-size:2rem;margin-bottom:6px;">📷</div>
+              <strong>Click or drag a clear vegetable leaf photo here</strong>
+              <p class="kpi-sub">PNG, JPG, JPEG, or WEBP (Max 8 MB)</p>
+            </div>
+
+            <div id="previewContainer" class="preview-box" style="display:none;">
+              <img id="leafPreviewImg" alt="Uploaded crop leaf preview" />
+            </div>
+
+            <div style="margin-top:14px;">
+              <strong style="font-size:0.88rem;">Common Leaf Symptom References (Click to test or compare your leaf):</strong>
+              <div class="sample-grid">
+                <button type="button" class="sample-tile" data-sample="tomato_healthy.png" data-crop="Tomato">
+                  <img src="/assets/samples/tomato_healthy.png" alt="Healthy green leaf reference" />
+                  <span>Healthy Green Leaf</span>
+                  <small>Uniform green, no spots or powder</small>
+                </button>
+                <button type="button" class="sample-tile" data-sample="tomato_early_blight.png" data-crop="Tomato">
+                  <img src="/assets/samples/tomato_early_blight.png" alt="Leaf Spot / Early Blight reference" />
+                  <span>Leaf Spot / Early Blight</span>
+                  <small>Brown rings with yellow halo</small>
+                </button>
+                <button type="button" class="sample-tile" data-sample="potato_late_blight.png" data-crop="Potato">
+                  <img src="/assets/samples/potato_late_blight.png" alt="Water-Soaked / Late Blight reference" />
+                  <span>Water-Soaked Blight</span>
+                  <small>Dark wet patches along edges</small>
+                </button>
+                <button type="button" class="sample-tile" data-sample="vegetable_powdery_mildew.png" data-crop="Okra">
+                  <img src="/assets/samples/vegetable_powdery_mildew.png" alt="Powdery Mildew reference" />
+                  <span>Powdery Mildew</span>
+                  <small>White powdery coating on leaf</small>
+                </button>
+                <button type="button" class="sample-tile" data-sample="vegetable_yellow_chlorosis.png" data-crop="Brinjal">
+                  <img src="/assets/samples/vegetable_yellow_chlorosis.png" alt="Yellowing / Chlorosis reference" />
+                  <span>Yellowing / Mosaic</span>
+                  <small>Yellow blotches or nutrient stress</small>
+                </button>
+                <button type="button" class="sample-tile" data-sample="maize_leaf_blight.png" data-crop="Maize">
+                  <img src="/assets/samples/maize_leaf_blight.png" alt="Elongated leaf blight reference" />
+                  <span>Elongated Leaf Streaks</span>
+                  <small>Long tan streaks along veins</small>
+                </button>
+              </div>
+            </div>
+
+            <button id="analyzeLeafBtn" class="btn btn-primary btn-lg" style="width:100%;margin-top:16px;">
+              Analyze Leaf Health
+            </button>
+          </div>
+
+          <!-- Result Panel -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">2. Screening Result & Advisory</h2>
+              <span id="predictionModeBadge" class="badge badge-live">Ready for Scan</span>
+            </div>
+
+            <div id="diseaseErrorBox" class="alert-box alert-danger" style="display:none;margin-bottom:14px;"></div>
+
+            <div id="diseaseResultPlaceholder" class="alert-box alert-info">
+              <span>🔬</span>
+              <div>Type any vegetable name, upload a leaf photograph (or click a common symptom reference), then click <strong>Analyze Leaf Health</strong>.</div>
+            </div>
+
+            <div id="diseaseResultContent" style="display:none;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+                <div>
+                  <div class="kpi-label">Detected Condition</div>
+                  <h3 id="resPredictionName" style="margin:4px 0;color:var(--primary-dark);">--</h3>
+                </div>
+                <div style="text-align:right;">
+                  <div class="kpi-label">Confidence</div>
+                  <strong id="resConfidence" style="font-size:1.5rem;color:var(--primary);">--%</strong>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Observed Symptoms</label>
+                <ul id="resSymptoms" style="margin:0;padding-left:18px;display:grid;gap:6px;"></ul>
+              </div>
+
+              <div class="form-group" style="margin-top:12px;">
+                <label>Sustainable Preventive Recommendations</label>
+                <ul id="resRecommendations" style="margin:0;padding-left:18px;display:grid;gap:6px;"></ul>
+              </div>
+
+              <div id="organicFertilizerBox" class="kpi-card" style="margin-top:14px;background:var(--secondary-soft);border-color:#BFE0A7;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                  <strong id="fertBoxTitle" style="color:var(--primary-dark);">🌱 Suitable Organic & Bio-Fertilizers</strong>
+                  <span id="fertGroupBadge" class="badge badge-success">Organic Nutrition</span>
+                </div>
+                <div style="font-size:0.88rem;display:grid;gap:8px;">
+                  <div>
+                    <strong>Organic Inputs:</strong>
+                    <ul id="resOrganicList" style="margin:4px 0 0;padding-left:18px;display:grid;gap:3px;"></ul>
+                  </div>
+                  <div>
+                    <strong>Bio-Fertilizers:</strong>
+                    <ul id="resBioList" style="margin:4px 0 0;padding-left:18px;display:grid;gap:3px;"></ul>
+                  </div>
+                  <div id="resFertNote" class="kpi-sub" style="color:var(--primary-dark);"></div>
+                </div>
+              </div>
+
+              <div style="margin-top:14px;">
+                <button id="askAssistantSolutionBtn" type="button" class="btn btn-accent btn-lg" style="width:100%;">
+                  🗣️ Ask AI Assistant for Solution
+                </button>
+              </div>
+
+              <div class="alert-box alert-warning" style="margin-top:14px;">
+                <span>⚠️</span>
+                <div id="resExpertNotice" style="font-size:0.88rem;font-weight:600;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Detection History -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Saved Crop Disease Detection History</h2>
+            <button id="clearDiseaseHistoryBtn" type="button" class="btn btn-danger-outline btn-sm">🗑️ Clear All History</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Crop</th>
+                  <th>Classification</th>
+                  <th>Confidence</th>
+                  <th>Mode</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="diseaseHistoryBody">
+                <tr><td colspan="6">Loading detection history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/firebase.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/disease.js"></script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriSmart AI — Smart Farming Starts with Smarter Decisions</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Public Navigation -->
+  <header class="public-nav">
+    <div class="container public-nav-inner">
+      <a href="/index.html" class="brand">
+        <img src="/assets/logo.svg" alt="AgriSmart AI Logo" />
+        <span data-i18n="brand_name">AgriSmart AI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#how-it-works" data-i18n="nav_how">How It Works</a>
+        <a href="#impact" data-i18n="nav_impact">Social Impact</a>
+        <a href="#footer">About & Help</a>
+      </nav>
+      <div class="nav-actions">
+        <select class="lang-select" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="mr">मराठी (Marathi)</option>
+        </select>
+        <button id="openAuthBtn" class="btn btn-outline btn-sm" data-i18n="nav_login">Farmer Login</button>
+        <a href="/dashboard.html" class="btn btn-primary btn-sm" data-i18n="nav_dashboard">Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-eyebrow" data-i18n="hero_eyebrow">Built for Small & Marginal Farmers in India</span>
+          <h1 class="hero-title" data-i18n="hero_title">Smart Farming Starts with Smarter Decisions.</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Protect crops earlier, conserve water with soil-sensor intelligence, track mandi rates, and get trusted farming guidance in English, Hindi, and Marathi.
+          </p>
+          <div class="hero-cta">
+            <button id="heroGetStartedBtn" class="btn btn-primary btn-lg" data-i18n="btn_get_started">Get Started</button>
+            <a href="#features" class="btn btn-outline btn-lg" data-i18n="btn_explore_features">Explore Features</a>
+            <button id="heroDemoBtn" class="btn btn-accent btn-lg" data-i18n="btn_demo_dashboard">Open Farmer Dashboard</button>
+          </div>
+          <div class="stats-strip">
+            <div class="stat-pill">
+              <strong data-i18n="stat_water_title">Up to 30% Water Saved</strong>
+              <span data-i18n="stat_water_sub">With threshold-guided drip scheduling</span>
+            </div>
+            <div class="stat-pill">
+              <strong data-i18n="stat_crop_title">Early Disease Alerts</strong>
+              <span data-i18n="stat_crop_sub">Tomato, Potato & Maize leaf screening</span>
+            </div>
+            <div class="stat-pill">
+              <strong data-i18n="stat_lang_title">3 Regional Languages</strong>
+              <span data-i18n="stat_lang_sub">English, Hindi & Marathi support</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="/assets/hero-farm.svg" alt="Smart sustainable Indian farm with IoT soil sensor" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Six Feature Cards -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="features_heading">Six Intelligent Modules for Sustainable Farming</h2>
+        <p data-i18n="features_sub">
+          Every module is designed for clear readability, affordable hardware integration, and transparent AI assistance.
+        </p>
+      </div>
+      <div class="grid-3">
+        <a href="/crop-detection.html" class="card card-hover">
+          <div class="icon-box">🌿</div>
+          <h3 class="card-title">AI Crop Disease Detection</h3>
+          <p>Upload a leaf photo for Tomato, Potato, or Maize to screen early blight, late blight, or rust with preventive guidance.</p>
+          <span class="badge badge-live">Open Module →</span>
+        </a>
+        <a href="/irrigation.html" class="card card-hover">
+          <div class="icon-box">💧</div>
+          <h3 class="card-title">Smart Irrigation & Soil Monitoring</h3>
+          <p>Connect ESP32/Arduino soil-moisture sensors via REST API and receive crop-specific watering recommendations.</p>
+          <span class="badge badge-live">Open Module →</span>
+        </a>
+        <a href="/weather.html" class="card card-hover">
+          <div class="icon-box">🌦️</div>
+          <h3 class="card-title">Weather & Crop Risk Alerts</h3>
+          <p>Track temperature, humidity, rainfall probability, and automated alerts for heat stress or fungal disease conditions.</p>
+          <span class="badge badge-live">Open Module →</span>
+        </a>
+        <a href="/market.html" class="card card-hover">
+          <div class="icon-box">📈</div>
+          <h3 class="card-title">Agricultural Market Intelligence</h3>
+          <p>Compare mandi min/max/modal prices, view historical price trends, list your harvest, and receive buyer enquiries.</p>
+          <span class="badge badge-live">Open Module →</span>
+        </a>
+        <a href="/assistant.html" class="card card-hover">
+          <div class="icon-box">🗣️</div>
+          <h3 class="card-title">Multilingual AI Farming Assistant</h3>
+          <p>Ask farming questions via text or voice in English, Hindi, and Marathi with optional read-aloud responses.</p>
+          <span class="badge badge-live">Open Module →</span>
+        </a>
+        <a href="/dashboard.html" class="card card-hover">
+          <div class="icon-box">📊</div>
+          <h3 class="card-title">Personalized Farmer Dashboard</h3>
+          <p>See daily crop health summaries, moisture charts, local alerts, and saved history in one clean control center.</p>
+          <span class="badge badge-live">Open Module →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="section" style="background:#EFF6ED;">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="how_heading">How AgriSmart AI Works</h2>
+        <p>Simple 3-step workflow built for farmers with low-cost smartphones and optional ESP32 sensors.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-number">1</div>
+          <h3 class="card-title">Register Your Farm & Crop</h3>
+          <p>Select your district, preferred language (English, Hindi, or Marathi), farm size, and primary crop to get started right away.</p>
+        </div>
+        <div class="card">
+          <div class="step-number">2</div>
+          <h3 class="card-title">Monitor Soil, Weather & Leaves</h3>
+          <p>Upload leaf photographs for disease screening, stream soil moisture from ESP32 sensors, and watch localized weather alerts.</p>
+        </div>
+        <div class="card">
+          <div class="step-number">3</div>
+          <h3 class="card-title">Act Sustainably & Sell Better</h3>
+          <p>Conserve water with data-backed irrigation advice, reduce avoidable crop loss, and compare APMC mandi prices before selling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Impact Section -->
+  <section id="impact" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="impact_heading">Sustainability & Social Impact</h2>
+        <p>Live platform activity and regional agricultural sustainability metrics across partner farms.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Platform Activity</h3>
+            <span class="badge badge-live">LIVE METRICS</span>
+          </div>
+          <div class="grid-2" id="actualImpactGrid">
+            <div class="kpi-card"><div class="kpi-label">Farmers Registered</div><div class="kpi-value" id="impFarmers">-</div></div>
+            <div class="kpi-card"><div class="kpi-label">Crop Images Analysed</div><div class="kpi-value" id="impImages">-</div></div>
+            <div class="kpi-card"><div class="kpi-label">Sensor Logs Recorded</div><div class="kpi-value" id="impSensors">-</div></div>
+            <div class="kpi-card"><div class="kpi-label">Produce Listings Created</div><div class="kpi-value" id="impListings">-</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Regional Sustainability Impact</h3>
+            <span class="badge badge-live">FIELD IMPACT</span>
+          </div>
+          <div class="grid-2">
+            <div class="kpi-card"><div class="kpi-label">Water Monitored (Liters)</div><div class="kpi-value" id="simWater">-</div></div>
+            <div class="kpi-card"><div class="kpi-label">Farmers Reached (Pilot)</div><div class="kpi-value" id="simFarmers">-</div></div>
+            <div class="kpi-card"><div class="kpi-label">Leaf Scans (Pilot)</div><div class="kpi-value" id="simImages">-</div></div>
+            <div class="kpi-card"><div class="kpi-label">Advisories Delivered</div><div class="kpi-value" id="simAdvisories">-</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>AgriSmart AI</h4>
+          <p style="color:#CBE0D2;max-width:380px;">
+            An AI, ML, and IoT agricultural sustainability platform empowering small and marginal farmers across India with accessible insights.
+          </p>
+        </div>
+        <div>
+          <h4>Modules & Help</h4>
+          <ul class="footer-links">
+            <li><a href="/crop-detection.html">Crop Disease Screening</a></li>
+            <li><a href="/irrigation.html">Smart Irrigation & ESP32 API</a></li>
+            <li><a href="/weather.html">Weather & Risk Advisories</a></li>
+            <li><a href="/market.html">Mandi Prices & Buyer Connect</a></li>
+            <li><a href="/api/docs" target="_blank">REST API Documentation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact & Farmer Support</h4>
+          <ul class="footer-links">
+            <li>Kisan Call Center (India): 1800-180-1551</li>
+            <li>Email: support@agrismart-ai.example</li>
+            <li>Verify critical crop decisions with your local Krishi Vigyan Kendra (KVK).</li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.16);padding-top:18px;font-size:0.86rem;color:#B5D0BE;">
+        © 2026 AgriSmart AI — Sustainable Agriculture & Rural Empowerment Initiative.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal (Login / Register) -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 id="authModalTitle" class="card-title">Farmer Account Access</h2>
+        <button id="closeAuthModal" class="btn btn-ghost btn-sm" aria-label="Close modal">✕</button>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-auth-tab="login">Farmer Login</button>
+        <button class="tab-btn" data-auth-tab="register">New Farmer Registration</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" class="form-control" placeholder="farmer@agrismart.in" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" class="form-control" placeholder="Enter your password" required />
+        </div>
+        <div style="display:grid;gap:10px;margin-top:14px;">
+          <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Sign In to Dashboard</button>
+          <button type="button" class="btn btn-accent" id="modalDemoLoginBtn">Quick Farmer Access (Ramesh Patil)</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" style="display:none;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="regName">Full Name *</label>
+            <input id="regName" type="text" class="form-control" placeholder="e.g. Ramesh Patil" required />
+          </div>
+          <div class="form-group">
+            <label for="regMobile">Mobile Number *</label>
+            <input id="regMobile" type="tel" class="form-control" placeholder="10-digit mobile" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email *</label>
+            <input id="regEmail" type="email" class="form-control" placeholder="farmer@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password (min 6 chars) *</label>
+            <input id="regPassword" type="password" class="form-control" minlength="6" required />
+          </div>
+          <div class="form-group">
+            <label for="regState">State *</label>
+            <select id="regState" class="form-control" required>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Gujarat">Gujarat</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regDistrict">District *</label>
+            <input id="regDistrict" type="text" class="form-control" value="Nashik" required />
+          </div>
+          <div class="form-group">
+            <label for="regLang">Preferred Language</label>
+            <select id="regLang" class="form-control">
+              <option value="en">English</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="mr">Marathi (मराठी)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regSize">Farm Size (Acres) *</label>
+            <input id="regSize" type="number" step="0.1" min="0.1" class="form-control" value="2.5" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regCrop">Main Crop Type *</label>
+          <select id="regCrop" class="form-control">
+            <option value="Tomato">Tomato</option>
+            <option value="Potato">Potato</option>
+            <option value="Maize">Maize</option>
+            <option value="Onion">Onion</option>
+            <option value="Wheat">Wheat</option>
+            <option value="Soybean">Soybean</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="registerSubmitBtn">Create Farmer Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/firebase.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    (function () {
+      const lang = window.getCurrentLang();
+      document.querySelectorAll(".lang-select").forEach((s) => {
+        s.value = lang;
+        s.addEventListener("change", (e) => window.setCurrentLang(e.target.value));
+      });
+      window.applyTranslations(lang);
+
+      const modal = document.getElementById("authModal");
+      const openModal = (tab = "login") => {
+        modal.classList.add("open");
+        switchTab(tab);
+      };
+      const closeModal = () => modal.classList.remove("open");
+
+      document.getElementById("openAuthBtn").addEventListener("click", () => openModal("login"));
+      document.getElementById("heroGetStartedBtn").addEventListener("click", () => openModal("register"));
+      document.getElementById("closeAuthModal").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+      const loginForm = document.getElementById("loginForm");
+      const registerForm = document.getElementById("registerForm");
+      function switchTab(tab) {
+        document.querySelectorAll("[data-auth-tab]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.authTab === tab);
+        });
+        loginForm.style.display = tab === "login" ? "block" : "none";
+        registerForm.style.display = tab === "register" ? "block" : "none";
+      }
+      document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.authTab));
+      });
+
+      async function doDemoLogin() {
+        try {
+          const res = await window.AgriApp.apiFetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ demo_login: true }),
+          });
+          window.AgriApp.setSession(res.farmer_id, res.profile);
+          window.location.href = "/dashboard.html";
+        } catch (err) {
+          window.AgriApp.toast(err.message, true);
+        }
+      }
+
+      document.getElementById("heroDemoBtn").addEventListener("click", doDemoLogin);
+      document.getElementById("modalDemoLoginBtn").addEventListener("click", doDemoLogin);
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("loginSubmitBtn");
+        btn.disabled = true;
+        try {
+          const email = document.getElementById("loginEmail").value.trim();
+          const password = document.getElementById("loginPassword").value;
+          let firebaseToken = null;
+          if (window.AgriFirebase.enabled) {
+            firebaseToken = await window.AgriFirebase.signInWithEmailPassword(email, password);
+          }
+          const res = await window.AgriApp.apiFetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password, firebase_id_token: firebaseToken }),
+          });
+          window.AgriApp.setSession(res.farmer_id, res.profile);
+          window.location.href = "/dashboard.html";
+        } catch (err) {
+          window.AgriApp.toast(err.message, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("registerSubmitBtn");
+        btn.disabled = true;
+        try {
+          const payload = {
+            full_name: document.getElementById("regName").value.trim(),
+            mobile: document.getElementById("regMobile").value.trim(),
+            email: document.getElementById("regEmail").value.trim(),
+            password: document.getElementById("regPassword").value,
+            state: document.getElementById("regState").value,
+            district: document.getElementById("regDistrict").value.trim(),
+            preferred_language: document.getElementById("regLang").value,
+            farm_size_acres: parseFloat(document.getElementById("regSize").value),
+            main_crop: document.getElementById("regCrop").value,
+          };
+          const res = await window.AgriApp.apiFetch("/api/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          window.AgriApp.setSession(res.farmer_id, res.profile);
+          window.AgriApp.toast("Registration complete! Redirecting to dashboard...");
+          setTimeout(() => { window.location.href = "/dashboard.html"; }, 600);
+        } catch (err) {
+          window.AgriApp.toast(err.message, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      window.AgriFirebase.init().catch(() => {});
+
+      window.AgriApp.apiFetch("/api/impact").then((res) => {
+        const a = res.impact.actual_recorded || {};
+        const s = res.impact.simulated_demonstration_impact || {};
+        document.getElementById("impFarmers").textContent = a.farmers_registered ?? 0;
+        document.getElementById("impImages").textContent = a.crop_images_analysed ?? 0;
+        document.getElementById("impSensors").textContent = a.sensor_readings_logged ?? 0;
+        document.getElementById("impListings").textContent = a.produce_listings_created ?? 0;
+        document.getElementById("simWater").textContent = (s.water_saved_liters || 0).toLocaleString();
+        document.getElementById("simFarmers").textContent = (s.farmers_reached || 0).toLocaleString();
+        document.getElementById("simImages").textContent = (s.images_analysed || 0).toLocaleString();
+        document.getElementById("simAdvisories").textContent = (s.advisories_generated || 0).toLocaleString();
+      }).catch(() => {});
+    })();
+  </script>
+</body>
+</html>

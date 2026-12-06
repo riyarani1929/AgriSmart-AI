@@ -1,0 +1,122 @@
+{
+  "Tomato": {
+    "Tomato___Healthy": {
+      "display_name": "Tomato - Healthy Leaf",
+      "is_healthy": true,
+      "symptoms": [
+        "Uniform deep green foliage without necrotic spots or chlorotic halos.",
+        "Firm leaf structure with no curling or powdery lesions."
+      ],
+      "preventive_recommendations": [
+        "Maintain balanced drip irrigation (45-70% soil moisture) early in the morning.",
+        "Inspect lower leaves weekly and maintain proper plant spacing for airflow.",
+        "Keep fields free of weeds that harbor whiteflies and aphids."
+      ]
+    },
+    "Tomato___Early_Blight": {
+      "display_name": "Tomato - Early Blight (Alternaria solani)",
+      "is_healthy": false,
+      "symptoms": [
+        "Dark brown to black circular lesions with concentric 'target-board' rings.",
+        "Yellowing (chlorotic) halo around spots, usually starting on older lower leaves."
+      ],
+      "preventive_recommendations": [
+        "Prune and safely remove heavily affected lower leaves away from the plot.",
+        "Avoid overhead sprinkler irrigation; water at the root zone in the morning.",
+        "Practice 2-3 year crop rotation with non-solanaceous crops and apply organic mulch to reduce soil splash.",
+        "Consult your local Krishi Vigyan Kendra (KVK) or agricultural officer before selecting any fungicide."
+      ]
+    },
+    "Tomato___Late_Blight": {
+      "display_name": "Tomato - Late Blight (Phytophthora infestans)",
+      "is_healthy": false,
+      "symptoms": [
+        "Large, irregular water-soaked dark green to brown-black blotches on leaves and stems.",
+        "White cottony fungal-like growth may appear on the underside during cool, humid weather."
+      ],
+      "preventive_recommendations": [
+        "Immediately isolate or remove severely blighted plants to slow rapid spread.",
+        "Improve field drainage and avoid dense canopy crowding.",
+        "Monitor weather humidity alerts closely and seek urgent advice from a local plant pathologist or KVK."
+      ]
+    }
+  },
+  "Potato": {
+    "Potato___Healthy": {
+      "display_name": "Potato - Healthy Leaf",
+      "is_healthy": true,
+      "symptoms": [
+        "Vibrant green compound leaves with clean margins and no water-soaked patches."
+      ],
+      "preventive_recommendations": [
+        "Use certified disease-free seed tubers for planting.",
+        "Maintain earthing-up ridges and avoid waterlogging around tubers."
+      ]
+    },
+    "Potato___Early_Blight": {
+      "display_name": "Potato - Early Blight (Alternaria solani)",
+      "is_healthy": false,
+      "symptoms": [
+        "Small dark brown angular spots with concentric rings on mature leaves.",
+        "Leaf senescence and premature defoliation under warm, alternating wet-dry weather."
+      ],
+      "preventive_recommendations": [
+        "Maintain optimal crop nutrition (avoid nitrogen deficiency stress).",
+        "Remove crop debris after harvest and rotate with cereals or legumes.",
+        "Verify diagnosis with your local agriculture department before treatment."
+      ]
+    },
+    "Potato___Late_Blight": {
+      "display_name": "Potato - Late Blight (Phytophthora infestans)",
+      "is_healthy": false,
+      "symptoms": [
+        "Pale green to dark brown water-soaked lesions along leaf tips and margins.",
+        "Rapid leaf collapse during cool, misty, or rainy conditions."
+      ],
+      "preventive_recommendations": [
+        "Check neighboring fields and avoid irrigating during damp, overcast evenings.",
+        "Destroy volunteer potato plants and cull piles.",
+        "Consult local agricultural extension experts immediately for approved protective schedules."
+      ]
+    }
+  },
+  "Maize": {
+    "Maize___Healthy": {
+      "display_name": "Maize - Healthy Leaf",
+      "is_healthy": true,
+      "symptoms": [
+        "Long, firm green leaf blades without elongated tan lesions or rust pustules."
+      ],
+      "preventive_recommendations": [
+        "Maintain balanced spacing and timely weed management during the first 35 days.",
+        "Ensure good field drainage during heavy monsoon rains."
+      ]
+    },
+    "Maize___Northern_Leaf_Blight": {
+      "display_name": "Maize - Northern Leaf Blight (Exserohilum turcicum)",
+      "is_healthy": false,
+      "symptoms": [
+        "Long, cigar-shaped (elliptical) grayish-green to tan lesions running parallel to leaf veins.",
+        "Lesions may coalesce and blight large leaf areas under humid weather."
+      ],
+      "preventive_recommendations": [
+        "Choose tolerant maize hybrids recommended by state agricultural universities.",
+        "Plow under or compost infected crop residues after harvest and practice crop rotation.",
+        "Consult an agronomist or KVK before applying foliar sprays."
+      ]
+    },
+    "Maize___Common_Rust": {
+      "display_name": "Maize - Common Rust (Puccinia sorghi)",
+      "is_healthy": false,
+      "symptoms": [
+        "Small, powdery cinnamon-brown pustules scattered across both upper and lower leaf surfaces.",
+        "Pustules darken to brownish-black as the crop matures."
+      ],
+      "preventive_recommendations": [
+        "Plant rust-resistant maize varieties suited to your district.",
+        "Avoid excessive nitrogen application that creates dense, humid canopies.",
+        "Verify severity with a local agricultural specialist before chemical intervention."
+      ]
+    }
+  }
+}

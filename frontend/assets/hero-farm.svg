@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7F3E4"/>
+      <stop offset="55%" stop-color="#F7FAF5"/>
+      <stop offset="100%" stop-color="#DDF0D5"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#70AD47"/>
+      <stop offset="100%" stop-color="#3E8843"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1B5E35"/>
+      <stop offset="100%" stop-color="#2B7A4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="620" fill="url(#sky)"/>
+  <!-- Warm sun -->
+  <circle cx="960" cy="130" r="68" fill="#F4C95D" opacity="0.9"/>
+  <circle cx="960" cy="130" r="96" fill="#F4C95D" opacity="0.22"/>
+  <!-- Soft clouds -->
+  <ellipse cx="240" cy="120" rx="95" ry="26" fill="#FFFFFF" opacity="0.85"/>
+  <ellipse cx="290" cy="108" rx="60" ry="22" fill="#FFFFFF" opacity="0.9"/>
+  <ellipse cx="660" cy="95" rx="80" ry="22" fill="#FFFFFF" opacity="0.75"/>
+  <!-- Distant hills -->
+  <path d="M0 370 Q280 280 580 350 T1200 320 L1200 620 L0 620 Z" fill="#A9D68E" opacity="0.55"/>
+  <!-- Mid terraced fields -->
+  <path d="M0 410 Q320 330 680 400 T1200 370 L1200 620 L0 620 Z" fill="url(#hill1)"/>
+  <!-- Foreground crop field -->
+  <path d="M0 475 Q420 420 820 475 T1200 455 L1200 620 L0 620 Z" fill="url(#hill2)"/>
+  <!-- Crop furrow lines & drip lines -->
+  <path d="M40 530 Q360 480 760 525 T1180 510" stroke="#70AD47" stroke-width="4" stroke-dasharray="10 8" opacity="0.65"/>
+  <path d="M20 570 Q400 520 820 565 T1190 550" stroke="#9ED27A" stroke-width="3" stroke-dasharray="8 8" opacity="0.55"/>
+  <!-- Smart IoT sensor node in field -->
+  <rect x="850" y="388" width="10" height="90" rx="4" fill="#243B2E"/>
+  <rect x="830" y="365" width="50" height="32" rx="7" fill="#FFFFFF" stroke="#1B5E35" stroke-width="3"/>
+  <circle cx="855" cy="381" r="6" fill="#70AD47"/>
+  <!-- Wireless sensor signal waves -->
+  <path d="M841 352 Q855 340 869 352" stroke="#F4C95D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M833 342 Q855 324 877 342" stroke="#F4C95D" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+  <!-- Stylised leafy plants -->
+  <g transform="translate(170,445)">
+    <path d="M0 30 Q-18 8 -4 0 Q10 10 0 30Z" fill="#A8E078"/>
+    <path d="M0 30 Q18 6 6 -2 Q-8 10 0 30Z" fill="#70AD47"/>
+  </g>
+  <g transform="translate(310,455)">
+    <path d="M0 34 Q-20 10 -4 0 Q12 12 0 34Z" fill="#A8E078"/>
+    <path d="M0 34 Q22 8 6 -2 Q-10 12 0 34Z" fill="#70AD47"/>
+  </g>
+  <g transform="translate(460,442)">
+    <path d="M0 32 Q-18 8 -4 0 Q10 10 0 32Z" fill="#A8E078"/>
+    <path d="M0 32 Q18 6 6 -2 Q-8 10 0 32Z" fill="#70AD47"/>
+  </g>
+  <g transform="translate(650,460)">
+    <path d="M0 34 Q-20 10 -4 0 Q12 12 0 34Z" fill="#A8E078"/>
+    <path d="M0 34 Q22 8 6 -2 Q-10 12 0 34Z" fill="#70AD47"/>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Users collection: private user metadata (never stores passwords)
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Farmer profiles: owned by the authenticated farmer
+    match /farmer_profiles/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Crop disease detections: farmer can only access their own records
+    match /crop_detections/{docId} {
+      allow create: if isSignedIn() && request.resource.data.farmer_id == request.auth.uid;
+      allow read, update, delete: if isSignedIn() && resource.data.farmer_id == request.auth.uid;
+    }
+
+    // IoT sensor readings: farmer can read/create their own device readings
+    match /sensor_readings/{docId} {
+      allow create: if isSignedIn() && request.resource.data.farmer_id == request.auth.uid;
+      allow read: if isSignedIn() && resource.data.farmer_id == request.auth.uid;
+    }
+
+    // Weather alerts: readable by signed-in users, written by backend Admin SDK only
+    match /weather_alerts/{docId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // Market prices: public read for farmers, backend Admin SDK writes
+    match /market_prices/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Produce listings: anyone signed in can browse listings; only owner can edit/delete
+    match /produce_listings/{docId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.farmer_id == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.farmer_id == request.auth.uid;
+    }
+
+    // Buyer enquiries: readable by listing owner, creatable by signed-in users or backend
+    match /buyer_enquiries/{docId} {
+      allow read: if isSignedIn() && resource.data.farmer_id == request.auth.uid;
+      allow create: if isSignedIn();
+    }
+
+    // Chatbot history: private to each farmer
+    match /chatbot_history/{docId} {
+      allow create: if isSignedIn() && request.resource.data.farmer_id == request.auth.uid;
+      allow read, delete: if isSignedIn() && resource.data.farmer_id == request.auth.uid;
+    }
+  }
+}
