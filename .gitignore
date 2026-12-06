@@ -1,44 +1,40 @@
-# Python virtual environments & cache
+# Python
 venv/
-.venv/
-env/
-ENV/
 __pycache__/
 *.py[cod]
-*$py.class
-*.egg-info/
-.pytest_cache/
+*.pyo
+*.pyd
+.Python
+*.sqlite3
+*.db
 
-# Large ML models, weights & datasets (prevents Vercel bundle bloat)
-*.pt
-*.pth
-*.h5
-*.hdf5
-*.pkl
-*.joblib
-*.onnx
-*.safetensors
-*.bin
-datasets/
-models/weights/
-
-# Environment variables & secrets
+# Environment & Secrets
 .env
-.env.local
-.env.*.local
+*.json.key
+*firebase-adminsdk*.json
+serviceAccountKey.json
 
-# Node / frontend build artifacts (if applicable)
-node_modules/
-dist/
-build/
+# Uploads & Runtime Data
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/data/demo_db.json
 
-# Vercel & local deployment files
-.vercel/
+# ML Artifacts & Datasets
+ml_models/datasets/*
+!ml_models/datasets/README.md
+*.pth
+*.pt
+*.h5
+*.keras
+*.tflite
 
-# IDE, OS & log files
+# IDE & OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-*.log
-.venv
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/

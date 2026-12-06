@@ -17,8 +17,27 @@ dependencies = [
   "pillow>=10.3.0",
 ]
 
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0",
+]
+
 [tool.setuptools.packages.find]
 include = ["backend*", "ml_models*"]
 
 [tool.vercel]
 entrypoint = "backend.app:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["backend"]
+omit = ["backend/__init__.py", "backend/*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

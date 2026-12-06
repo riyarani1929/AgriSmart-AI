@@ -19,3 +19,9 @@ ml_models/datasets/
 iot/
 start_agrismart.bat
 start_background.vbs
+tests/
+.github/
+requirements-dev.txt
+.pytest_cache/
+.coverage
+htmlcov/

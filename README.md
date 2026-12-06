@@ -100,5 +100,35 @@ Or double-click `start_agrismart.bat` on Windows. Then open **http://127.0.0.1:5
 - `GET / POST /api/buyer-enquiries` — Submit or review buyer enquiries
 - `POST /api/assistant` — Ask multilingual farming assistant (`en`, `hi`, and all 22 Scheduled Languages of India)
 - `GET / DELETE /api/assistant/history` & `DELETE /api/assistant/history/<id>` — View or clear assistant history
-- `GET / PUT /api/farmer-profile` — Read or update farmer profile
+- `GET /api/farmer-profile` / `PUT /api/farmer-profile` — Read or update farmer profile
 - `GET /api/docs` — Live JSON API reference
+
+---
+
+## Testing
+
+AgriSmart AI includes an automated **pytest** suite (`tests/`) covering unit logic, Flask REST API routes, mocked external APIs, and frontend HTML/JS integrity — runnable completely offline without API keys.
+
+### Install Test Dependencies
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+### Run Tests & Coverage
+
+```bash
+# Run full test suite
+pytest
+
+# Run with line-by-line coverage summary across backend modules
+pytest --cov=backend --cov-report=term-missing
+```
+
+### What Is Covered
+
+- **Unit Tests ([tests/test_unit_validators_and_services.py](tests/test_unit_validators_and_services.py)):** Input validation (`validate_email`, Indian phone numbers, sanitization, allowed extensions), Pillow leaf image screening (rejecting tiny/blank/blurry/non-leaf uploads, recommending organic & bio-fertilizers), irrigation soil-moisture bands, weather alert thresholds, strict APMC state/district filtering, and offline 23-language assistant fallback.
+- **API Route & Integration Tests ([tests/test_api_routes.py](tests/test_api_routes.py)):** Farmer registration/login/profile lifecycle, disease scan upload error handling & history deletion, IoT sensor payload validation & token auth, dashboard empty/populated states, mocked OpenWeatherMap / Agmarknet / Gemini external calls, health check, and 404 handling.
+- **Frontend Page & Asset Checks ([tests/test_frontend_ui.py](tests/test_frontend_ui.py)):** All 8 HTML views return `HTTP 200`, zero demo banners, every referenced local stylesheet/script/image/SVG exists on disk, crop inputs have no pre-filled default vegetable, organic fertilizer box & delete controls exist, and `i18n.js` / `india-locations.js` datasets are complete.
+- **CI Workflow ([.github/workflows/test.yml](.github/workflows/test.yml)):** Automatically executes `pytest --cov=backend --cov-report=term-missing` on every push and pull request to `main`.
+
