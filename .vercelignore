@@ -1,1 +1,5 @@
-backend/
+start_agrismart.bat
+start_background.vbs
+ml_models/
+iot/
+.env
