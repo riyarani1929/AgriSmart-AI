@@ -1,4 +1,5 @@
 """Crop disease detection and detection history routes."""
+import tempfile
 import uuid
 from pathlib import Path
 from flask import Blueprint, request, session
@@ -18,7 +19,12 @@ def detect_disease():
     farmer_id = request.form.get("farmer_id") or session.get("farmer_id") or "demo_farmer"
     sample_name = request.form.get("sample_image", "").strip()
 
-    Config.UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
+    upload_dir = Config.UPLOAD_FOLDER
+    try:
+        upload_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        upload_dir = Path(tempfile.gettempdir()) / "agrismart_runtime" / "uploads"
+        upload_dir.mkdir(parents=True, exist_ok=True)
     saved_path = None
     cleanup_needed = False
 
@@ -30,7 +36,7 @@ def detect_disease():
                 400,
             )
         safe_name = secure_filename(file.filename)
-        saved_path = Config.UPLOAD_FOLDER / f"{uuid.uuid4().hex[:8]}_{safe_name}"
+        saved_path = upload_dir / f"{uuid.uuid4().hex[:8]}_{safe_name}"
         file.save(saved_path)
         cleanup_needed = True
         display_image_name = safe_name

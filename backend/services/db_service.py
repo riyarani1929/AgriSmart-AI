@@ -1,5 +1,6 @@
 """Database service supporting Firebase Firestore with persistent local demo fallback."""
 import json
+import tempfile
 import threading
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -31,29 +32,60 @@ class DatabaseService:
         self._lock = threading.Lock()
         self.firebase_enabled = False
         self.db = None
-        self.demo_file = Config.DATA_DIR / "demo_db.json"
-        Config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+        self.data_dir = Config.DATA_DIR
+        try:
+            self.data_dir.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            self.data_dir = Path(tempfile.gettempdir()) / "agrismart_runtime" / "data"
+            self.data_dir.mkdir(parents=True, exist_ok=True)
+        self.demo_file = self.data_dir / "demo_db.json"
         self._init_firebase()
         if not self.firebase_enabled:
             self._ensure_demo_db()
 
     def _init_firebase(self):
-        cred_path = Config.FIREBASE_CREDENTIALS_PATH
-        if not cred_path or firebase_admin is None:
+        if firebase_admin is None:
             return
-        path_obj = Path(cred_path)
-        if not path_obj.is_absolute():
-            path_obj = Config.BASE_DIR / path_obj
-        if not path_obj.exists():
+        cred_obj = None
+
+        # 1. Full JSON string in FIREBASE_CREDENTIALS_JSON (recommended for Vercel/Render)
+        if Config.FIREBASE_CREDENTIALS_JSON:
+            try:
+                cred_info = json.loads(Config.FIREBASE_CREDENTIALS_JSON)
+                cred_obj = credentials.Certificate(cred_info)
+            except Exception as exc:
+                print(f"[DB] Invalid FIREBASE_CREDENTIALS_JSON: {exc}")
+
+        # 2. Individual env vars (FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY)
+        if cred_obj is None and Config.FIREBASE_PROJECT_ID and Config.FIREBASE_CLIENT_EMAIL and Config.FIREBASE_PRIVATE_KEY:
+            private_key = Config.FIREBASE_PRIVATE_KEY.replace("\\n", "\n")
+            if "YOUR_KEY" not in private_key:
+                cred_obj = credentials.Certificate({
+                    "type": "service_account",
+                    "project_id": Config.FIREBASE_PROJECT_ID,
+                    "client_email": Config.FIREBASE_CLIENT_EMAIL,
+                    "private_key": private_key,
+                    "token_uri": "https://oauth2.googleapis.com/token",
+                })
+
+        # 3. Local service account file path
+        if cred_obj is None and Config.FIREBASE_CREDENTIALS_PATH:
+            path_obj = Path(Config.FIREBASE_CREDENTIALS_PATH)
+            if not path_obj.is_absolute():
+                path_obj = Config.BASE_DIR / path_obj
+            if path_obj.exists():
+                cred_obj = credentials.Certificate(str(path_obj))
+
+        if cred_obj is None:
             return
+
         try:
             if not firebase_admin._apps:
-                cred = credentials.Certificate(str(path_obj))
-                firebase_admin.initialize_app(cred)
+                firebase_admin.initialize_app(cred_obj)
             self.db = firestore.client()
             self.firebase_enabled = True
         except Exception as exc:  # pragma: no cover
-            print(f"[DB] Firebase init failed, falling back to Demo Mode: {exc}")
+            print(f"[DB] Firebase init failed, falling back to local store: {exc}")
             self.firebase_enabled = False
 
     def _seed_demo_data(self) -> Dict[str, Any]:

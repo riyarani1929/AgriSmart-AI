@@ -1,5 +1,6 @@
 """Main Flask application factory and entry point for AgriSmart AI."""
 import os
+import site
 import socket
 import sys
 from pathlib import Path
@@ -9,13 +10,17 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 # Only load local venv site-packages when running locally outside serverless/containers
-if not os.environ.get("VERCEL"):
+if not (os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME")):
     _venv_site = ROOT_DIR / "venv" / "Lib" / "site-packages"
     if _venv_site.exists():
         site.addsitedir(str(_venv_site))
 
 if sys.stdout is None or sys.stderr is None:
-    _log_dir = Path("/tmp") / "agrismart_logs" if os.environ.get("VERCEL") else (ROOT_DIR / "backend" / "data")
+    _log_dir = (
+        Path("/tmp") / "agrismart_logs"
+        if os.environ.get("VERCEL")
+        else (ROOT_DIR / "backend" / "data")
+    )
     _log_dir.mkdir(parents=True, exist_ok=True)
     _log_file = open(_log_dir / "server.log", "a", encoding="utf-8", buffering=1)
     if sys.stdout is None:

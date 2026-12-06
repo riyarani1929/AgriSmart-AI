@@ -1,5 +1,6 @@
 """Centralized configuration for AgriSmart AI Flask backend."""
 import os
+import tempfile
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -12,14 +13,21 @@ class Config:
 
     SECRET_KEY = os.getenv("SECRET_KEY", "agrismart-dev-secret-change-in-prod")
     PORT = int(os.getenv("PORT", "5000"))
-    DEBUG = os.getenv("FLASK_DEBUG", "true").lower() == "true"
+    DEBUG = os.getenv("FLASK_DEBUG", "false").lower() == "true"
 
-    # Paths
+    IS_SERVERLESS = bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"))
+
+    # Paths (serverless / read-only hosts store ephemeral files in /tmp)
     BASE_DIR = BASE_DIR
     BACKEND_DIR = Path(__file__).resolve().parent
     FRONTEND_DIR = BASE_DIR / "frontend"
-    UPLOAD_FOLDER = BACKEND_DIR / "uploads"
-    DATA_DIR = BACKEND_DIR / "data"
+    _RUNTIME_ROOT = (
+        Path(tempfile.gettempdir()) / "agrismart_runtime"
+        if IS_SERVERLESS
+        else BACKEND_DIR
+    )
+    UPLOAD_FOLDER = _RUNTIME_ROOT / "uploads"
+    DATA_DIR = _RUNTIME_ROOT / "data"
     ML_DIR = BASE_DIR / "ml_models" / "disease_detection"
 
     MAX_CONTENT_LENGTH = 8 * 1024 * 1024  # 8 MB upload cap
@@ -27,6 +35,10 @@ class Config:
 
     # Firebase Admin & Public Web Config
     FIREBASE_CREDENTIALS_PATH = os.getenv("FIREBASE_CREDENTIALS_PATH", "").strip()
+    FIREBASE_CREDENTIALS_JSON = os.getenv("FIREBASE_CREDENTIALS_JSON", "").strip()
+    FIREBASE_PROJECT_ID = os.getenv("FIREBASE_PROJECT_ID", "").strip()
+    FIREBASE_CLIENT_EMAIL = os.getenv("FIREBASE_CLIENT_EMAIL", "").strip()
+    FIREBASE_PRIVATE_KEY = os.getenv("FIREBASE_PRIVATE_KEY", "").strip()
     FIREBASE_WEB_CONFIG = {
         "apiKey": os.getenv("FIREBASE_API_KEY", "").strip(),
         "authDomain": os.getenv("FIREBASE_AUTH_DOMAIN", "").strip(),

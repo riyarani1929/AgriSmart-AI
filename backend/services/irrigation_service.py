@@ -1,7 +1,5 @@
-"""Smart irrigation & soil monitoring service combining agronomic rules and ML estimation."""
+"""Smart irrigation & soil monitoring service using lightweight agronomic rules."""
 from typing import Any, Dict, List
-import numpy as np
-from sklearn.tree import DecisionTreeRegressor
 
 from backend.config import Config
 
@@ -9,17 +7,13 @@ from backend.config import Config
 class IrrigationService:
     """Computes explainable irrigation recommendations and water usage estimates."""
 
-    def __init__(self):
-        # Train a small, transparent DecisionTreeRegressor on agronomic moisture-temp-water rules
-        # Features: [moisture_deficit_pct, temperature_c] -> recommended liters per acre (drip estimate)
-        X = np.array([
-            [0, 22], [0, 30], [0, 38],
-            [5, 25], [10, 28], [15, 30],
-            [20, 32], [25, 35], [30, 38],
-        ], dtype=float)
-        y = np.array([0, 0, 0, 180, 260, 340, 420, 510, 620], dtype=float)
-        self._water_model = DecisionTreeRegressor(max_depth=4, random_state=42)
-        self._water_model.fit(X, y)
+    def _estimate_drip_liters(self, deficit: float, temperature: float) -> int:
+        if deficit <= 0:
+            return 0
+        # Piecewise linear agronomic curve (180..620 L/acre) matching soil deficit & heat
+        base = 120.0 + min(30.0, deficit) * 14.5
+        heat_factor = max(0.0, temperature - 24.0) * 4.5
+        return int(round(min(680.0, base + heat_factor)))
 
     def _resolve_thresholds(self, crop: str) -> Dict[str, int]:
         crop_lower = crop.strip().lower()
@@ -39,7 +33,6 @@ class IrrigationService:
         crop = " ".join(str(crop or "Vegetable").strip().split()).title()
         thresholds = self._resolve_thresholds(crop)
 
-        # Adjust threshold slightly by soil water retention
         soil_note = "Standard loamy retention."
         if "sandy" in soil_type.lower():
             thresholds["min_optimal"] += 5
@@ -49,7 +42,6 @@ class IrrigationService:
             thresholds["min_optimal"] -= 3
             soil_note = "Clay/Black cotton soil retains water longer (-3% moisture threshold applied)."
 
-        # Adjust for high evaporation temperatures
         heat_note = ""
         if temperature >= 34:
             thresholds["min_optimal"] += 3
@@ -104,7 +96,7 @@ class IrrigationService:
             reasons.append(f"Measured moisture ({soil_moisture}%) is {round(soil_moisture - max_opt, 1)}% above optimal maximum.")
 
         deficit = max(0.0, min_opt - soil_moisture)
-        est_liters_per_acre = float(self._water_model.predict(np.array([[deficit, temperature]]))[0])
+        est_liters_per_acre = self._estimate_drip_liters(deficit, temperature)
 
         return {
             "crop": crop,
@@ -118,7 +110,7 @@ class IrrigationService:
             "recommendation": recommendation,
             "explanation_reasons": reasons,
             "thresholds": thresholds,
-            "estimated_water_liters_per_acre": round(est_liters_per_acre),
+            "estimated_water_liters_per_acre": est_liters_per_acre,
             "sustainability_tip": (
                 "Using drip irrigation with crop-residue mulching can reduce water evaporation by 25-35% "
                 "compared to flood irrigation."

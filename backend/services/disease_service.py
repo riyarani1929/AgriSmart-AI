@@ -1,20 +1,29 @@
-"""Modular crop & vegetable leaf symptom detection service."""
+"""Modular crop & vegetable leaf symptom detection service (cloud-safe, zero heavy runtime dependencies)."""
 import json
+import math
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
-import numpy as np
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageStat, UnidentifiedImageError
 
 from backend.config import Config
-from ml_models.disease_detection.model_architecture import (
-    TORCH_AVAILABLE,
-    get_inference_transform,
-    load_trained_pytorch_model,
-)
+
+try:
+    from ml_models.disease_detection.model_architecture import (
+        TORCH_AVAILABLE,
+        get_inference_transform,
+        load_trained_pytorch_model,
+    )
+except ImportError:
+    TORCH_AVAILABLE = False
+    get_inference_transform = None
+    load_trained_pytorch_model = None
 
 KNOWLEDGE_PATH = Config.ML_DIR / "disease_knowledge.json"
-with open(KNOWLEDGE_PATH, "r", encoding="utf-8") as fh:
-    DISEASE_KNOWLEDGE = json.load(fh)
+if KNOWLEDGE_PATH.exists():
+    with open(KNOWLEDGE_PATH, "r", encoding="utf-8") as fh:
+        DISEASE_KNOWLEDGE = json.load(fh)
+else:
+    DISEASE_KNOWLEDGE = {}
 
 EXPERT_NOTICE = (
     "Advisory Notice: Automated leaf analysis is a decision-support aid only. "
@@ -181,7 +190,7 @@ ORGANIC_BIO_FERTILIZER_GROUPS: Dict[str, Dict[str, Any]] = {
 
 
 class DiseaseDetectionService:
-    """Supports any vegetable leaf screening via trained PyTorch weights or visual symptom analysis."""
+    """Supports any vegetable leaf screening via trained PyTorch weights or Pillow visual analysis."""
 
     def __init__(self):
         self.model = None
@@ -191,7 +200,7 @@ class DiseaseDetectionService:
 
     def _try_load_model(self):
         model_path = Config.DISEASE_MODEL_PATH
-        if not model_path or not TORCH_AVAILABLE:
+        if not model_path or not TORCH_AVAILABLE or load_trained_pytorch_model is None:
             return
         path_obj = Path(model_path)
         if not path_obj.is_absolute():
@@ -213,35 +222,66 @@ class DiseaseDetectionService:
                 if width < 64 or height < 64:
                     return None, "Image resolution is too small (minimum 64x64 pixels required). Please upload a clearer leaf photo.", {}
 
-                arr = np.asarray(img_rgb, dtype=np.float32) / 255.0
-                std_dev = float(np.std(arr))
-                if std_dev < 0.03:
+                # Uniformity check via ImageStat
+                stat = ImageStat.Stat(img_rgb)
+                mean_std = sum(stat.stddev) / (3.0 * 255.0)
+                if mean_std < 0.03:
                     return None, "Uploaded image appears blank or nearly uniform. Please upload a clear photograph of a vegetable leaf.", {}
 
-                gray = np.mean(arr, axis=2)
-                gx = np.abs(np.diff(gray, axis=1)).mean()
-                gy = np.abs(np.diff(gray, axis=0)).mean()
-                sharpness = float((gx + gy) * 100.0)
-                if sharpness < 0.45:
+                # Downsample to 96x96 for fast, pure-Pillow sharpness & color analysis
+                side = 96
+                small = img_rgb.resize((side, side))
+                pixels = list(small.getdata())
+                total = len(pixels)
+
+                grays = [(r + g + b) / (3.0 * 255.0) for (r, g, b) in pixels]
+                grad_sum = 0.0
+                grad_count = 0
+                for y in range(side - 1):
+                    row_off = y * side
+                    for x in range(side - 1):
+                        g_cur = grays[row_off + x]
+                        grad_sum += abs(grays[row_off + x + 1] - g_cur) + abs(grays[row_off + side + x] - g_cur)
+                        grad_count += 2
+                sharpness = (grad_sum / max(grad_count, 1)) * 100.0
+                if sharpness < 0.35:
                     return None, "Image appears too blurry to analyze reliably. Please capture a sharp, focused close-up of the leaf.", {}
 
-                r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
-                green_mask = (g > r * 1.02) & (g > b * 1.05) & (g > 0.16)
-                yellow_mask = (r > 0.56) & (g > 0.48) & (b < 0.42) & (np.abs(r - g) < 0.25)
-                yellow_brown_mask = (r > 0.25) & (g > 0.15) & (b < r * 0.85) & ((r - b) > 0.08)
+                plant_cnt = 0
+                green_cnt = 0
+                yellow_cnt = 0
+                lesion_cnt = 0
+                dark_cnt = 0
+                center_white_cnt = 0
+                center_total = 0
 
-                plant_ratio = float(np.mean(green_mask | yellow_brown_mask))
-                green_ratio = float(np.mean(green_mask))
-                yellow_ratio = float(np.mean(yellow_mask))
-                lesion_ratio = float(np.mean((r > g * 0.98) & (r > 0.18) & (b < 0.42)))
-                dark_spot_ratio = float(np.mean((r < 0.28) & (g < 0.26) & (b < 0.25)))
+                c_min = int(side * 0.24)
+                c_max = int(side * 0.76)
 
-                # Center region white-powdery mildew detection (avoids outer background)
-                h, w = arr.shape[:2]
-                center = arr[int(h * 0.24):int(h * 0.76), int(w * 0.24):int(w * 0.76)]
-                cr, cg, cb = center[:, :, 0], center[:, :, 1], center[:, :, 2]
-                white_center_ratio = float(np.mean((cr > 0.78) & (cg > 0.78) & (cb > 0.75)))
+                for idx, (ri, gi, bi) in enumerate(pixels):
+                    r = ri / 255.0
+                    g = gi / 255.0
+                    b = bi / 255.0
+                    is_green = (g > r * 1.02) and (g > b * 1.05) and (g > 0.16)
+                    is_yb = (r > 0.25) and (g > 0.15) and (b < r * 0.85) and ((r - b) > 0.08)
+                    if is_green or is_yb:
+                        plant_cnt += 1
+                    if is_green:
+                        green_cnt += 1
+                    if (r > 0.56) and (g > 0.48) and (b < 0.42) and (abs(r - g) < 0.25):
+                        yellow_cnt += 1
+                    if (r > g * 0.98) and (r > 0.18) and (b < 0.42):
+                        lesion_cnt += 1
+                    if (r < 0.28) and (g < 0.26) and (b < 0.25):
+                        dark_cnt += 1
 
+                    y, x = divmod(idx, side)
+                    if c_min <= x < c_max and c_min <= y < c_max:
+                        center_total += 1
+                        if r > 0.78 and g > 0.78 and b > 0.75:
+                            center_white_cnt += 1
+
+                plant_ratio = plant_cnt / total
                 if plant_ratio < 0.06:
                     return (
                         None,
@@ -251,11 +291,11 @@ class DiseaseDetectionService:
 
                 stats = {
                     "plant_ratio": round(plant_ratio, 3),
-                    "green_ratio": round(green_ratio, 3),
-                    "yellow_ratio": round(yellow_ratio, 3),
-                    "lesion_ratio": round(lesion_ratio, 3),
-                    "dark_spot_ratio": round(dark_spot_ratio, 3),
-                    "white_center_ratio": round(white_center_ratio, 3),
+                    "green_ratio": round(green_cnt / total, 3),
+                    "yellow_ratio": round(yellow_cnt / total, 3),
+                    "lesion_ratio": round(lesion_cnt / total, 3),
+                    "dark_spot_ratio": round(dark_cnt / total, 3),
+                    "white_center_ratio": round(center_white_cnt / max(center_total, 1), 3),
                     "sharpness": round(sharpness, 2),
                 }
                 return img_rgb.copy(), None, stats
@@ -295,7 +335,6 @@ class DiseaseDetectionService:
         if "early_blight" in fname or "leaf_blight" in fname or "spot" in fname:
             return "Leaf_Spot", 88.4
 
-        # Visual symptom ratios across any uploaded vegetable leaf photo
         if stats.get("white_center_ratio", 0.0) > 0.09 and stats.get("green_ratio", 0.0) > 0.12:
             conf = round(min(90.5, 72.0 + stats["white_center_ratio"] * 65.0), 1)
             return "Powdery_Mildew", conf
@@ -366,7 +405,6 @@ class DiseaseDetectionService:
             mode_label = "Trained PyTorch MobileNetV2 Model"
         else:
             symptom_key, confidence = self._classify_universal_symptom(original_filename, crop_display, stats)
-            # Use crop-specific knowledge when known crop + matching blight/healthy class
             specific_info = None
             if known_crop:
                 crop_dict = DISEASE_KNOWLEDGE[known_crop]
